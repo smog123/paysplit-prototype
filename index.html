@@ -525,7 +525,7 @@ function seed(scn='awaiting'){
   addTx({type:'Wallet to salary account',desc:'Emergency fund → Salary account',src:'Emergency fund',srcId:'w3',dst:'Salary account',amt:mv,st:'Successful',date:'2 Dec 2026, 18:20'});
   S.txns.sort((a,b)=>tsort(b)-tsort(a));
   S.rules=saved;
-  if(scn==='unsplit'){const r=receiveSalary(600000,{auto:false});r.p.date='10 Dec 2026, 07:58';S.txns[0].date=r.p.date;r.p.note='Arrived before you activated your rules, so the automatic split did not run.';}
+  if(scn==='unsplit'){const r=receiveSalary(300000,{auto:false});r.p.date='10 Dec 2026, 07:58';S.txns[0].date=r.p.date;r.p.note='Arrived before you activated your rules, so the automatic split did not run.';}
   return S;}
 function tsort(t){const m=t.date.match(/(\d+) (\w+) (\d+), (\d+):(\d+)/);return m?new Date(+m[3],MONTHS.indexOf(m[2]),+m[1],+m[4],+m[5]).getTime():0;}
 
@@ -1212,7 +1212,7 @@ settings:()=>{const f=A.prof||(A.prof={...ADMIN});return `${wHead('Settings','Yo
   <div class="card" style="margin-top:16px"><div class="pad row between"><b>Your recent activity</b><span class="badge b-neutral">${ic('lock','ico-sm')}Audit log · read-only</span></div><table><thead><tr><th>Time</th><th>Admin</th><th>Action</th><th>Target</th><th>Detail</th></tr></thead><tbody>${AUDIT.slice(0,8).map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0?'small num':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;},
 };
 function salaryRows(){const live=aUsers()[0];const mine=S.payments.map(p=>{const ex=p.exec&&S.execs.find(e=>e.id===p.exec);return {ref:p.ref,user:live.name,uid:'U-1001',amt:p.amt,src:p.test?'Test pay-in (sandbox)':p.src,date:p.date,st:p.st,prov:S.txns.find(t=>t.payRef===p.ref)?.prov||'—',test:p.test,exec:p.exec,execSt:ex?.status};});
-  const other=[['SAL-DEC-9101','Chiamaka Eze',410000,'MERIDIAN HEALTH LTD','25 Nov 2026, 10:21','SPL-NOV-9101','Successful'],['SAL-DEC-9102','Zainab Lawal',850000,'ORBIT TELECOMS','28 Nov 2026, 08:05','SPL-NOV-9102','Partially completed'],['SAL-DEC-9103','Grace Udo',450000,'BRIGHTLINE LOGISTICS LTD','30 Nov 2026, 12:40','SPL-NOV-9103','Successful']].map(([ref,user,amt,src,date,exec,es])=>({ref,user,amt,src,date,st:'Confirmed',prov:'VA48'+ref.slice(-4)+'7731',exec,execSt:es}));
+  const other=[['SAL-DEC-9101','Chiamaka Eze',410000,'MERIDIAN HEALTH LTD','25 Nov 2026, 10:21','SPL-NOV-9101','Successful'],['SAL-DEC-9102','Zainab Lawal',850000,'ORBIT TELECOMS','28 Nov 2026, 08:05','SPL-NOV-9102','Successful'],['SAL-DEC-9103','Grace Udo',450000,'BRIGHTLINE LOGISTICS LTD','30 Nov 2026, 12:40','SPL-NOV-9103','Successful']].map(([ref,user,amt,src,date,exec,es])=>({ref,user,amt,src,date,st:'Confirmed',prov:'VA48'+ref.slice(-4)+'7731',exec,execSt:es}));
   return [...mine,...other].sort((a,b)=>tsort(b)-tsort(a));}
 function salTable(rows){return `<table><thead><tr><th>Reference</th><th>User</th><th>Source</th><th>Received</th><th>Status</th><th>Split</th><th class="right">Amount</th></tr></thead><tbody>${rows.map(r=>`<tr style="cursor:pointer" onclick="aGo('salary','${r.ref}')"><td class="num small">${r.ref}</td><td><b>${esc(r.user)}</b></td><td class="small">${esc(r.src)}${r.test?' '+badge('Test'):''}</td><td class="small">${r.date}</td><td>${badge(r.st)}</td><td>${r.exec?badge(r.execSt):badge('Not split')}</td><td class="right amt num">${naira(r.amt)}</td></tr>`).join('')}</tbody></table>`;}
 function aUserPage(id){const u=aUsers().find(x=>x.id===id);if(!u)return '';const t=A.utab||'salary';const live=u.live;
