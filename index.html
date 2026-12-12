@@ -601,8 +601,7 @@ function execRows(ex,o={}){return ex.legs.map(l=>`<tr><td class="num">${l.priori
 function downloadCSV(rows,name='paysplit-statement.csv'){const head=['Reference','Date','Type','Description','Source','Destination','Amount (NGN)','Fee','Status'];
   const lines=[head,...rows.map(t=>[t.ref,t.date,t.type,t.desc,t.src,t.dst,(t.type==='Salary received'||t.type==='Reversal'?'':'-')+t.amt.toFixed(2),t.fee.toFixed(2),t.st])].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(','));
   const data=lines.join('\n');
-  (async()=>{try{const dl=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),1500))]):null;if(dl){await dl.save({filename:name,data});return;}}catch(e){}
-   const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),1000);})();}
+  (()=>{const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));el.download=name;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),1000);})();}
 function copyText(t,done){try{navigator.clipboard.writeText(t)}catch(e){}done&&done();}
 const jsq=s=>esc(String(s??'').replace(/['"\\]/g,'’'));
 /* Over-allocation check (brief: prevent over-allocating income). Uses the last confirmed salary, or ₦600,000 before the first one. */
