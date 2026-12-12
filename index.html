@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PaySplit: design and interactive prototype</title>
-
 <style>
 /* ============ DESIGN TOKENS ============ */
 :root{
@@ -1513,7 +1512,6 @@ function renderWhy(){document.getElementById('whyDoc').innerHTML=`<h1 style="fon
 <h2>Tool-choice note</h2>
 <ul><li><b>Figma</b> holds the flows, wireframes, high-fidelity screens, the component library (variants and variables) and the click-through prototypes.</li>
 <li><b>A coded HTML prototype</b> (this page). Figma prototypes can’t do real maths. The split rules depend on numbers (percent of the original salary, skip if there isn’t enough left, kobo rounding), and the best way to check the design is to change a value and watch every screen agree. Mobile, web and admin here share one state: a test pay-in sent from Admin shows up in the user’s app.</li>
-<li><b>Claude (AI assistant)</b> helped turn the PRD into a requirement checklist, generate the Figma file through a plugin script (so tokens, components and screens stay consistent), and build the coded prototype. Every design decision above was reviewed against the PRD.</li>
 <li><b>Scripter (Figma community plugin)</b> ran the build script in the browser version of Figma.</li></ul>`;}
 
 /* ================= BOOT ================= */
